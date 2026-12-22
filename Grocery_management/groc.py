@@ -95,23 +95,6 @@ def add_order():
     print("Order added successfully!")
 
 
-# 5. PROCESS CUSTOMER ORDER
-def process_order():
-    if not orders:
-        print("No pending orders!")
-        return
-
-    code, quantity = orders.popleft()
-
-    if quantity <= products[code]["quantity"]:
-        products[code]["quantity"] -= quantity
-
-        print("Order processed successfully!")
-        print("Product:", products[code]["name"])
-        print("Quantity:", quantity)
-    else:
-        print("Insufficient stock!")
-
 
 # 6. VIEW CUSTOMER ORDERS
 def view_orders():
